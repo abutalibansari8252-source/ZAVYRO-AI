@@ -4,115 +4,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAVYRO AI</title>
+<title>ZAVYRO AI - AI Creator</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-background:#070b16;
-color:white;
-font-family:Arial,sans-serif;
-}
-header{
-text-align:center;
-padding:40px 15px;
-background:linear-gradient(135deg,#101a30,#17294b);
-border-bottom:1px solid #d5a943;
-}
-h1{
-font-size:38px;
-color:#e7bd62;
-letter-spacing:3px;
-}
-header p{color:#c4d4ed}
-main{max-width:650px;margin:auto;padding:20px}
-.card{
-background:#131e34;
-padding:24px;
-margin:20px 0;
-border:1px solid #354a6b;
-border-radius:18px;
-}
-h2{color:#69dfff}
-textarea{
-width:100%;
-height:110px;
-padding:14px;
-border-radius:10px;
-background:#080f20;
-color:white;
-border:1px solid #456080;
-font-size:16px;
-}
-button{
-background:linear-gradient(90deg,#087de0,#7356ee);
-color:white;
-border:0;
-padding:14px 22px;
-border-radius:10px;
-font-size:16px;
-font-weight:bold;
-}
-#result{
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-color:#e7bd62;
-}
-footer{
-text-align:center;
-padding:30px;
-color:#8999b5;
-}
+body{margin:0;background:#080b18;color:white;font-family:Arial,sans-serif}
+header{padding:24px 16px;text-align:center;background:linear-gradient(135deg,#111b40,#342078)}
+.logo{font-size:32px;font-weight:900;color:#a99aff}
+header p{color:#ddd}
+main{max-width:750px;margin:25px auto;padding:15px}
+h2{text-align:center;color:#b7a7ff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;padding:13px;background:#7456e8;color:white;font-weight:bold;cursor:pointer}
+.tabs button{background:#171e38;border:1px solid #45406d}
+.tabs button.active{background:#7456e8}
+.panel{margin-top:20px;padding:20px;background:#11172b;border:1px solid #34365e;border-radius:16px}
+label{display:block;margin:15px 0 7px;color:#c9c0ff}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #414567;background:#080d20;color:white;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+.generate{width:100%;margin-top:18px;background:linear-gradient(90deg,#7456e8,#a34ce0);font-size:16px}
+.output{margin-top:20px;padding:15px;background:#080d20;border-radius:10px;border:1px solid #45406d;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+.copy{margin-top:12px;width:100%;background:#168c72}
+footer{text-align:center;color:#9298b3;padding:25px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <header>
-<h1>ZAVYRO AI</h1>
-<p>THE FUTURE OF CREATIVITY</p>
+<div class="logo">ZAVYRO AI</div>
+<p>Your Creative AI Assistant</p>
 </header>
+
 <main>
-<div class="card">
-<h2>✨ AI Prompt Generator</h2>
-<textarea id="idea" placeholder="Enter your creative idea..."></textarea>
-<br><br>
-<button onclick="generate()">Generate Prompt</button>
-<p id="result"></p>
+<h2>AI Creator Studio</h2>
+<div class="tabs">
+<button class="active" onclick="show('prompt',this)">AI Prompt</button>
+<button onclick="show('video',this)">Video Prompt</button>
+<button onclick="show('image',this)">Image Prompt</button>
+<button onclick="show('caption',this)">Caption Maker</button>
 </div>
-<div class="card">
-<h2>🎬 AI Video Creator</h2>
-<p>Create amazing video concepts.</p>
-<button onclick="comingSoon()">Explore</button>
+
+<div class="panel">
+<div id="prompt">
+<h2>AI Prompt Generator</h2>
+<label>What do you want?</label>
+<input id="p1" placeholder="Example: A beautiful futuristic city">
+<label>Style</label>
+<select id="p2">
+<option>Cinematic</option><option>Realistic</option><option>Luxury</option><option>Fantasy</option><option>Professional</option>
+</select>
+<label>Quality</label>
+<select id="p3"><option>8K Ultra HD</option><option>4K HD</option><option>HD</option></select>
+<button class="generate" onclick="make('prompt')">Generate Prompt</button>
 </div>
-<div class="card">
-<h2>🖼️ AI Image Creator</h2>
-<p>Turn your imagination into creativity.</p>
-<button onclick="comingSoon()">Explore</button>
+
+<div id="video" class="hidden">
+<h2>AI Video Prompt Generator</h2>
+<label>Video Topic</label>
+<input id="v1" placeholder="Example: Beautiful Makkah at night">
+<label>Video Style</label>
+<select id="v2"><option>Cinematic Realistic</option><option>Luxury</option><option>Documentary</option><option>Islamic</option><option>Nature</option></select>
+<label>Duration</label>
+<select id="v3"><option>10 seconds</option><option>20 seconds</option><option>30 seconds</option><option>60 seconds</option></select>
+<button class="generate" onclick="make('video')">Generate Video Prompt</button>
 </div>
-<div class="card">
-<h2>📝 Caption Generator</h2>
-<p>Create beautiful social media captions.</p>
-<button onclick="comingSoon()">Explore</button>
+
+<div id="image" class="hidden">
+<h2>AI Image Prompt Generator</h2>
+<label>Image Idea</label>
+<input id="i1" placeholder="Describe your image">
+<label>Image Style</label>
+<select id="i2"><option>Ultra Realistic</option><option>Luxury Photography</option><option>3D Art</option><option>Fantasy</option><option>Islamic Art</option></select>
+<label>Format</label>
+<select id="i3"><option>Vertical 9:16</option><option>Square 1:1</option><option>Landscape 16:9</option></select>
+<button class="generate" onclick="make('image')">Generate Image Prompt</button>
+</div>
+
+<div id="caption" class="hidden">
+<h2>AI Caption Generator</h2>
+<label>Post Topic</label>
+<input id="c1" placeholder="Example: Makkah and Madinah">
+<label>Caption Type</label>
+<select id="c2"><option>Islamic</option><option>Motivational</option><option>Emotional</option><option>Luxury</option><option>Social Media</option></select>
+<button class="generate" onclick="make('caption')">Generate Caption</button>
+</div>
+
+<div id="result" class="output hidden"></div>
+<button id="copy" class="copy hidden" onclick="copyText()">Copy Result</button>
 </div>
 </main>
+
 <footer>
-© 2026 ZAVYRO AI
-<br>Dream Big. Create Beyond Limits.
+© 2026 ZAVYRO AI | Create Without Limits
 </footer>
+
 <script>
-function generate(){
-let idea=document.getElementById('idea').value.trim();
-if(!idea){
-alert('Please enter your idea');
-return;
+let current='';
+function show(id,btn){
+document.querySelectorAll('.panel > div[id]').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('result').classList.add('hidden');
+document.getElementById('copy').classList.add('hidden');
 }
-document.getElementById('result').innerText=
-'Your creative idea: '+idea+
-'\n\nCreate a professional, high-quality design based on this idea.';
+function make(type){
+let value='';
+if(type==='prompt'){
+let topic=document.getElementById('p1').value.trim();
+if(!topic)return alert('Please enter your idea');
+value='Create a '+document.getElementById('p2').value+' style image of '+topic+'. Ultra detailed, '+document.getElementById('p3').value+', beautiful composition, professional lighting, stunning details, high quality.';
 }
-function comingSoon(){
-alert('This AI feature is coming soon!');
+if(type==='video'){
+let topic=document.getElementById('v1').value.trim();
+if(!topic)return alert('Please enter your video topic');
+value='Create a '+document.getElementById('v2').value+' video about '+topic+'. Duration: '+document.getElementById('v3').value+'. Use smooth cinematic camera movements, realistic lighting, beautiful transitions, detailed scenes, natural matching audio, professional visual quality, vertical 9:16 format.';
+}
+if(type==='image'){
+let topic=document.getElementById('i1').value.trim();
+if(!topic)return alert('Please enter your image idea');
+value='Create an ultra detailed '+document.getElementById('i2').value+' image of '+topic+'. '+document.getElementById('i3').value+' aspect ratio, professional composition, beautiful lighting, sharp focus, realistic textures, stunning quality.';
+}
+if(type==='caption'){
+let topic=document.getElementById('c1').value.trim();
+if(!topic)return alert('Please enter your post topic');
+let style=document.getElementById('c2').value;
+let captions={
+Islamic:'Ya Allah, hamari zindagi ko apni rehmat aur hidayat se bhar de. Aameen 🤲❤️',
+Motivational:'Keep believing, keep working. Your time will come. ✨',
+Emotional:'Some feelings can never be explained in words. ❤️',
+Luxury:'Dream big, stay focused and let your success speak. 👑',
+'Social Media':'A beautiful moment worth sharing! ❤️✨'
+};
+value=captions[style]+'\n\n#'+topic.replace(/[^a-zA-Z0-9]/g,'')+' #ZAVYROAI';
+}
+current=value;
+document.getElementById('result').textContent=value;
+document.getElementById('result').classList.remove('hidden');
+document.getElementById('copy').classList.remove('hidden');
+}
+function copyText(){
+if(!current)return;
+if(navigator.clipboard){
+navigator.clipboard.writeText(current).then(()=>alert('Copied successfully!')).catch(()=>fallback());
+}else fallback();
+}
+function fallback(){
+let t=document.createElement('textarea');
+t.value=current;document.body.appendChild(t);
+t.select();document.execCommand('copy');t.remove();
+alert('Copied successfully!');
 }
 </script>
 </body>
 </html>
-
