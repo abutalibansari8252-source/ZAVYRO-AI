@@ -1,1 +1,118 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAVYRO AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#070b16;
+color:white;
+font-family:Arial,sans-serif;
+}
+header{
+text-align:center;
+padding:40px 15px;
+background:linear-gradient(135deg,#101a30,#17294b);
+border-bottom:1px solid #d5a943;
+}
+h1{
+font-size:38px;
+color:#e7bd62;
+letter-spacing:3px;
+}
+header p{color:#c4d4ed}
+main{max-width:650px;margin:auto;padding:20px}
+.card{
+background:#131e34;
+padding:24px;
+margin:20px 0;
+border:1px solid #354a6b;
+border-radius:18px;
+}
+h2{color:#69dfff}
+textarea{
+width:100%;
+height:110px;
+padding:14px;
+border-radius:10px;
+background:#080f20;
+color:white;
+border:1px solid #456080;
+font-size:16px;
+}
+button{
+background:linear-gradient(90deg,#087de0,#7356ee);
+color:white;
+border:0;
+padding:14px 22px;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+}
+#result{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+color:#e7bd62;
+}
+footer{
+text-align:center;
+padding:30px;
+color:#8999b5;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>ZAVYRO AI</h1>
+<p>THE FUTURE OF CREATIVITY</p>
+</header>
+<main>
+<div class="card">
+<h2>✨ AI Prompt Generator</h2>
+<textarea id="idea" placeholder="Enter your creative idea..."></textarea>
+<br><br>
+<button onclick="generate()">Generate Prompt</button>
+<p id="result"></p>
+</div>
+<div class="card">
+<h2>🎬 AI Video Creator</h2>
+<p>Create amazing video concepts.</p>
+<button onclick="comingSoon()">Explore</button>
+</div>
+<div class="card">
+<h2>🖼️ AI Image Creator</h2>
+<p>Turn your imagination into creativity.</p>
+<button onclick="comingSoon()">Explore</button>
+</div>
+<div class="card">
+<h2>📝 Caption Generator</h2>
+<p>Create beautiful social media captions.</p>
+<button onclick="comingSoon()">Explore</button>
+</div>
+</main>
+<footer>
+© 2026 ZAVYRO AI
+<br>Dream Big. Create Beyond Limits.
+</footer>
+<script>
+function generate(){
+let idea=document.getElementById('idea').value.trim();
+if(!idea){
+alert('Please enter your idea');
+return;
+}
+document.getElementById('result').innerText=
+'Your creative idea: '+idea+
+'\n\nCreate a professional, high-quality design based on this idea.';
+}
+function comingSoon(){
+alert('This AI feature is coming soon!');
+}
+</script>
+</body>
+</html>
+
